@@ -8,18 +8,40 @@ It runs in **Cowork in the Claude desktop app** and needs a paid Claude plan (Pr
 
 ## What's in this version (0.3)
 
-| Skill | Say this | What it does |
+| Skill | What it does | Can it email anyone? |
 | --- | --- | --- |
-| Setup | "set me up" | A short interview that saves your profile and your own email templates in your folder |
-| Scout | "run Scout" | Finds hospitals in your cities (or nationwide), scores how likely they are to sponsor, and lists openings, contacts and apply links in `tracker.csv` |
-| Outreach | "draft my emails" | Writes one email per hospital from your template, with one personal line each, and saves them as Gmail drafts labeled `nurse-visa/queued`. It never sends |
-| Send | "review my drafts", "send my approved emails now", "send me a test email" | Shows your drafts in one list to approve or edit, then sends only the approved ones, 30 seconds apart. Also catches the tracker up with anything you sent or deleted in Gmail yourself |
+| Setup | A short interview that saves your profile and your own email templates in your folder | No |
+| Scout | Finds hospitals in your cities (or nationwide), scores how likely they are to sponsor, and lists openings, contacts and apply links in `tracker.csv` | No, research only |
+| Outreach | Writes one email per hospital from your template, with one personal line each, and saves them as Gmail drafts labeled `nurse-visa/queued` | No, drafts only |
+| Send | Shows your drafts in one list to approve or edit, then sends only the approved ones, 30 seconds apart, after you confirm | Yes, only drafts you approved |
 
-Outreach needs Claude's Gmail connector (Customize > Connectors in the Claude app). It caps drafts at 15 a day by default and never emails the same recruiter twice.
-
-Try "send me a test email" first: it sends one filled-in email to your own address so you can see exactly what recruiters will get.
+Outreach and Send need Claude's Gmail connector (Customize > Connectors in the Claude app). Outreach caps drafts at 15 a day by default and never emails the same recruiter twice.
 
 Coming later: sending approved drafts automatically at 7:48 AM on weekdays, 7-day follow-ups, and a daily run that finds what's new. Nothing will ever be emailed without you approving it first.
+
+## What you can say
+
+You don't need exact wording; these are just examples that work.
+
+**Setup**
+- "set me up": the first-time interview
+- "set me up for practice": a practice folder where every email goes only to you (see [How to test](#how-to-test))
+- "update my profile", "change my email template", "change my target cities"
+
+**Scout**
+- "run Scout": searches your saved cities
+- "run Scout for Seattle and Portland", "run Scout nationwide": any cities, just this once
+- "find sponsoring hospitals in Denver", "which hospitals near Boston sponsor nurses?"
+- When Scout asks whether two names are the same hospital: "yes, same hospital" or "no, those are different"
+
+**Outreach**
+- "draft my emails" (or "run Outreach", "email the hospitals Scout found"): makes Gmail drafts, never sends
+
+**Send**
+- "review my drafts": see every draft in one list, approve all, some ("all except 3 and 7") or none, or ask for edits
+- "send my approved emails now": sends only what you approved, after one last confirmation
+- "send me a test email": one filled-in email to your own address, so you see exactly what recruiters get
+- "sync my tracker": updates the tracker with anything you sent or deleted yourself in Gmail
 
 ## Install (about 5 minutes)
 
@@ -36,7 +58,7 @@ Using Claude Code instead? One line installs it:
 /plugin install nurse-visa --marketplace zackkouba/nurse-visa-scout
 ```
 
-When setup is done, say **"run Scout"**, or name your own cities: "run Scout for Seattle and Portland" or "run Scout nationwide".
+When setup is done, say **"run Scout"**. See [What you can say](#what-you-can-say) for everything else, and [How to test](#how-to-test) to try it all safely first.
 
 ## What ends up in your folder
 
@@ -51,6 +73,34 @@ Nurse Job Search/
 ```
 
 You can edit any of these by hand. Every skill reads them fresh each time.
+
+## How to test
+
+Nothing here can reach a real hospital or recruiter.
+
+**1. Practice mode (recommended first).** Try the whole flow with made-up hospitals:
+
+1. Make a second folder called **Nurse Job Search Practice** and connect it to a new Cowork task.
+2. Say **"set me up for practice"**. It asks for your name and the address to receive practice emails, turns on practice mode in that folder's `profile.md` (`test_mode: yes`), and loads three fake hospitals with `example.com` addresses.
+3. Say **"draft my emails"**. Every draft is addressed to you, has `[TEST]` in the subject, and starts with a line naming who it would have gone to.
+4. Say **"review my drafts"**, approve them, then **"send my approved emails now"**. They arrive in your own inbox.
+5. Optional: **"run Scout for Denver"** in the practice folder to see real research land in the practice tracker. Those hospitals' drafts still only go to you.
+
+In practice mode Outreach puts only your address on drafts, and Send refuses to send anything addressed to someone else, even if it was approved.
+
+**2. A test email from your real folder.** Say **"send me a test email"**. It fills your real template with stand-in details and sends it only to your own address. Your tracker is not touched.
+
+**3. Scout on its own.** Scout never emails anyone, so running it is always safe. Start small: "run Scout for Chicago, 3 hospitals".
+
+**4. Script tests (for whoever edits the code).** No network, Gmail or email involved:
+
+```bash
+python3 tests/run_tests.py
+```
+
+```bash
+claude plugin validate .
+```
 
 ## How Scout scores hospitals
 
@@ -79,6 +129,8 @@ plugins/nurse-visa/
   skills/send/SKILL.md
   skills/send/scripts/sync_tracker.py       copies approved, sent and deleted emails from Gmail into the tracker
   examples/                                  profile, templates and tracker header
+  examples/practice/tracker.csv              three fake hospitals for practice mode
+tests/run_tests.py                         offline tests for the scripts
 ```
 
 ## Updating

@@ -11,6 +11,11 @@ Three steps, run from the user's "Nurse Job Search" folder:
            Claude), check that no {{placeholder}} is left, and write
            data/outreach_drafts.json: one entry per email, ready for Gmail.
 
+  Practice mode: when profile.md says "test_mode: yes", every draft is
+  addressed to test_recipient (or my_email) instead of the hospital, the
+  subject starts with [TEST], and the body starts with a line saying who it
+  would have gone to. Real recruiters are never put on a draft.
+
   record   After the Gmail drafts exist, read data/outreach_drafted.csv
            (hospital, city, state, draft_id, thread_id) and mark those rows
            in tracker.csv as drafted.
@@ -186,8 +191,19 @@ def render_one(template, values):
     return subject, body, missing
 
 
+def test_settings(prof):
+    """Return the practice-mode recipient, or None when practice mode is off."""
+    if not yes(prof.get("test_mode")):
+        return None
+    to = (prof.get("test_recipient") or prof.get("my_email") or "").strip()
+    if "@" not in to:
+        sys.exit("Practice mode is on but profile.md has no test_recipient or my_email.")
+    return to
+
+
 def render(args):
     prof = read_profile(args.profile)
+    test_to = test_settings(prof)
     with open(args.template, encoding="utf-8") as f:
         template = f.read()
     _, cands = read_csv(args.candidates)
@@ -206,12 +222,19 @@ def render(args):
         if missing:
             problems.append({"hospital": c.get("hospital"), "missing": missing})
             continue
+        to = c["contact_email"]
+        if test_to:
+            body = f"[TEST: in real use this would go to {to}]\n\n" + body
+            subject = "[TEST] " + subject
+            to = test_to
         drafts.append({"hospital": c["hospital"], "city": c.get("city", ""), "state": c.get("state", ""),
-                       "to": c["contact_email"], "subject": subject, "body": body,
-                       "personal_line": values["personal_line"]})
+                       "to": to, "subject": subject, "body": body,
+                       "personal_line": values["personal_line"], "test_mode": bool(test_to)})
     with open(args.drafts, "w", encoding="utf-8") as f:
         json.dump(drafts, f, indent=2, ensure_ascii=False)
-    print(json.dumps({"ready": len(drafts), "problems": problems, "drafts_file": args.drafts}, indent=2))
+    print(json.dumps({"ready": len(drafts), "problems": problems, "drafts_file": args.drafts,
+                      "practice_mode": bool(test_to), "all_drafts_go_to": test_to or "each hospital's contact"},
+                     indent=2))
     if problems and not drafts:
         sys.exit(1)
 

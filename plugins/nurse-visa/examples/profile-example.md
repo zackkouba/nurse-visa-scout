@@ -35,3 +35,7 @@ Edit any line by hand. Every skill reads this file fresh each time it runs.
 - send_days: weekdays
 - send_time: 7:48 AM
 - followup_after_days: 7
+
+## Practice mode
+- test_mode: no
+- test_recipient:

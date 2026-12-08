@@ -51,7 +51,7 @@ Drafts the user does not approve stay queued. Never approve on the user's behalf
 2. `list_drafts` with `query: "label:nurse-visa-approved"` and `view: DRAFT_VIEW_FULL`.
 3. Safety checks. Leave a draft unsent, and say why, if any check fails:
    - It has exactly one recipient and no cc or bcc.
-   - That recipient is the `contact_email` of the tracker row with the same `thread_id`, and that row is `approved` or `followup approved`.
+   - That recipient is the `contact_email` of the tracker row with the same `thread_id`, and that row is `approved` or `followup approved`. In practice mode (see below) the recipient must instead be the practice address, and nothing else is sent.
    - No more first emails than `daily_email_cap` from `profile.md` today (default 15), counting those already sent today in the tracker's `first_sent` column.
 4. Show the list (hospital and recipient) and ask once: "Send these N emails now?" Continue only on a clear yes.
 5. Send one at a time with `send_message` and only the `draftId`. After each one:
@@ -69,6 +69,10 @@ A safe way to see the whole flow end to end before emailing any recruiter.
 2. `create_draft` to the user's own `my_email` from the profile only, with the subject starting `[TEST] `, plain-text `body`, `includeSignature: false`. Label it `nurse-visa/queued`.
 3. Walk the user through Review and Send now with just this draft. Do not touch `tracker.csv`; the test draft has no tracker row, so skip the tracker match check for it only.
 4. Ask the user to confirm it arrived and looks right, including on their phone.
+
+## Practice mode
+
+When `profile.md` says `test_mode: yes`, the user is practicing in a separate folder. Send then sends only to `test_recipient` (or `my_email` when that is blank). Any approved draft addressed to someone else is held back and reported, even if it is labeled approved. Everything else (review, approve, sync, the tracker updates) works as normal, so the user sees the real flow.
 
 ## Rules
 

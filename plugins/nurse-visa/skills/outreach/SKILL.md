@@ -90,6 +90,10 @@ Keep it short:
 2. A table: hospital, recipient, subject, the personal line, and a link to the draft (`viewUrl`).
 3. The next step: say "review my drafts" (the Send skill) to approve and send them, or look them over in Gmail under the `nurse-visa/queued` label first.
 
+## Practice mode
+
+When `profile.md` says `test_mode: yes`, the user is practicing in a separate folder. The `render` step then addresses every draft to `test_recipient` (or `my_email`), adds `[TEST]` to the subject and a first line naming the hospital contact it would have gone to. Its summary shows `practice_mode: true` and `all_drafts_go_to`. Before creating any draft, check that every `to` in `data/outreach_drafts.json` equals that address; if any does not, stop and tell the user. Never change a practice draft's recipient back to a hospital.
+
 ## Rules
 
 - Never send, reply or forward. Drafts only.
