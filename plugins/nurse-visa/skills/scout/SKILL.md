@@ -91,17 +91,28 @@ Record the number of fitting roles in `open_roles`, and the best one in `top_rol
 
 ## Step 6: Save to the tracker
 
-- Copy `tracker.csv` to `tracker.backup.csv` first.
-- Match rows on hospital name plus city. Update research columns in place (score, evidence, roles, contact, `last_checked`). Set `date_found` only for new rows.
-- Never change the outreach columns (`status` once it is past `ready`, `first_drafted`, `first_sent`, `followup_drafted`, `followup_sent`, `replied`) or the user's `notes`.
-- `status` for new rows: `ready` if there is a contact email, otherwise `new`. Leave rows the user marked `skip` alone.
-- Keep the header exactly as in `examples/tracker.csv`. Dates as `YYYY-MM-DD`. Quote any field that contains a comma.
+Never edit `tracker.csv` by hand in this skill. The script `scripts/tracker_upsert.py` does the save, so a hospital found under a new spelling ("St. Anthony" vs "Saint Anthony Hospital", "Northwestern Memorial Healthcare" vs "Northwestern Memorial Hospital") updates its existing row instead of adding a second one.
+
+1. Write this run's findings to `data/scout_results.csv`: one row per hospital, using the tracker's column names (header in `examples/tracker.csv`). Fill `hospital`, `city`, `state` and whichever research columns you found: `system`, `score`, `score_evidence`, `h1b_rn_filings`, `cap_exempt_likely`, `intl_program`, `careers_url`, `open_roles`, `top_role_title`, `top_role_link`, `top_role_posted`, `contact_name`, `contact_email`, `contact_source`, `email_verified`. Leave a column blank rather than guessing; blanks never erase what the tracker already has. Use the hospital's official name, the worksite city, and a two-letter state. Dates as `YYYY-MM-DD`.
+2. Run it from the user's folder:
+
+   ```bash
+   python3 "<this skill's folder>/scripts/tracker_upsert.py" --tracker tracker.csv --updates data/scout_results.csv
+   ```
+
+   It backs up the tracker to `tracker.backup.csv`, merges duplicates already in it, updates matching rows in place, adds new hospitals, and prints a JSON summary: `added`, `updated`, `merged_duplicates`, `possible_duplicates`, `skipped`.
+3. It never changes the outreach columns (`first_drafted`, `first_sent`, `followup_drafted`, `followup_sent`, `replied`), `notes`, or a `status` past `ready`, and it leaves rows the user marked `skip` alone. New rows get `status` `ready` when they have a contact email, otherwise `new`.
+4. If `possible_duplicates` is not empty, list those pairs in the report and ask the user whether each pair is the same hospital. Then record each answer so it is never asked again:
+   - Same: `--merge "<name to drop>" --into "<name to keep>"` (keep the more official name).
+   - Different: `--not-duplicate "<name A>" "<name B>"`.
+   Both answers are saved in `name_matches.csv` in the user's folder.
+5. If Python is not available, update `tracker.csv` by hand following the same rules, after copying it to `tracker.backup.csv`, and say so in the report.
 
 ## Step 7: Report in the chat
 
 Keep it short and skimmable:
 
-1. One line: how many hospitals were checked per city, how many are High, how many have a contact, how many have open roles.
+1. One line: how many hospitals were checked per city, how many were new versus updated (from the save summary), how many are High, how many have a contact, how many have open roles.
 2. Days left until `opt_end_date`.
 3. One line on the green card line for their `country_of_birth`: look up the current EB-3 final action date for that country in the latest Visa Bulletin (travel.state.gov) and say roughly how far behind it is. Do not give advice beyond that.
 4. A table per city, ranked High first then by H-1B filings: hospital, score, the one-line evidence, best open role with link, contact (or "none found").

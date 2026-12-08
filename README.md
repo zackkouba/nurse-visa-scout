@@ -40,6 +40,7 @@ Nurse Job Search/
   template.md             your first email, in your words
   followup-template.md    your two-line follow-up
   tracker.csv             one row per hospital (open it in Excel or Numbers)
+  name_matches.csv        your answers to "are these the same hospital?"
   data/                   public H-1B data Scout downloads once and reuses
 ```
 
@@ -66,6 +67,7 @@ plugins/nurse-visa/
   skills/scout/SKILL.md
   skills/scout/scripts/h1b_rn_sponsors.py   H-1B filings for RNs by employer and metro
   skills/scout/scripts/metros.json          default cities and their suburbs
+  skills/scout/scripts/tracker_upsert.py    saves Scout results without duplicate hospitals
   examples/                                  profile, templates and tracker header
 ```
 
