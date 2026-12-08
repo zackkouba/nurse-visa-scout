@@ -1,0 +1,76 @@
+---
+name: setup
+description: One-time setup for the Nurse Visa Scout job search. Use when the user says "set me up", "set up nurse visa scout", "update my profile", "change my email template" or "change my target cities", or when another Nurse Visa skill finds no profile.md in the user's folder. Interviews the user and writes profile.md, template.md, followup-template.md and tracker.csv into their "Nurse Job Search" folder.
+---
+
+# Setup
+
+Setup is a short, friendly interview. It saves everything about the user as files in their own folder, so the skills themselves hold nothing personal and every friend gets their own version. Plan on about 15 minutes.
+
+The files Setup writes, all in the user's job search folder:
+
+| File | What it holds |
+| --- | --- |
+| `profile.md` | Who they are, their visa dates and their search settings |
+| `template.md` | Their first-email template, in their own words |
+| `followup-template.md` | Their two-line follow-up template |
+| `tracker.csv` | One row per hospital; Scout fills it in |
+| `data/` | Downloaded public data that Scout caches |
+
+Starting points ship with this plugin in its `examples/` folder (two levels up from this file): `profile-example.md`, `template-example.md`, `followup-template-example.md` and `tracker.csv`. Read them from there; do not retype them from memory.
+
+## Step 0: Find the folder
+
+1. Look for a connected folder the user can see on their computer, ideally named "Nurse Job Search". If there is no connected folder, stop and ask them to create a folder called "Nurse Job Search" (Documents is a good place) and connect it to this Cowork task, then say "set me up" again.
+2. If `profile.md` already exists there, do not start over. Ask what they want to change (profile, cities, template, follow-up) and edit only that part. Keep a copy of the old file as `profile.backup.md` before rewriting it.
+
+## Step 1: Profile
+
+Ask in small groups of two to four questions, never all at once. Accept "skip" for anything optional. Fields are those in `examples/profile-example.md`:
+
+1. **About you:** full name, the email address they will send from (their Gmail), phone (optional), school, degree (BSN or ADN), graduation month, whether they passed the NCLEX, state RN licenses.
+2. **Your job now:** current hospital, unit (for example Medical ICU), city, and the month they started as an RN.
+3. **Visa:** current status (usually F-1 OPT), OPT end date (the end date on their EAD card), and country of birth. Explain briefly why each matters: the OPT end date sets the clock, and country of birth decides how long the green card line is, since the visa queue is set by country of birth, not citizenship.
+4. **Search:** target cities. Offer the defaults "Minneapolis, Chicago, Indianapolis, Boston, Denver" and let them add, remove, or say "nationwide". Ask how many hospitals per city to look at (default 10), and whether to include nurse staffing agencies that sponsor green cards (default no).
+5. **Resume:** a share link to their resume (Google Drive or similar, set to "anyone with the link can view"). A link is easier than an attachment. Optional.
+
+Write `profile.md` using exactly the headings and `- key: value` lines of `examples/profile-example.md`, so the other skills can read it. Keep the "Outreach" section with its default values. Dates in `YYYY-MM-DD` form. Show the user the finished file and ask if anything is wrong.
+
+## Step 2: First-email template
+
+1. Show the example from `examples/template-example.md` and explain that it is a starting point only: recruiters read many of these, so it should sound like them.
+2. Ask them to write their own version, or to tell you in plain words who they are, their unit and experience, why they are reaching out, and what they are asking for. Draft it from their words, keeping their phrasing.
+3. Help them place placeholders. Only these are allowed:
+   - From the tracker (filled per hospital): `{{hospital}}`, `{{recruiter_name}}`, `{{role_title}}`, `{{role_link}}`, `{{city}}`
+   - One line Claude writes per hospital from what Scout found: `{{personal_line}}`
+   - From the profile: `{{my_name}}`, `{{my_unit}}`, `{{my_hospital}}`, `{{my_city}}`, `{{my_school}}`, `{{start_month}}`, `{{my_phone}}`, `{{resume_link}}`
+4. The first line must be `Subject: ...`. Keep a polite opt-out line such as "If this isn't the right contact, just let me know and I won't follow up."
+5. Check that every `{{...}}` is on the list above, then save as `template.md`.
+
+Mention once, without pushing: saying they are on OPT and need sponsorship in the first email saves both sides time, but some people prefer to raise it on a call. Their choice.
+
+## Step 3: Follow-up template
+
+Same process with `examples/followup-template-example.md`: two or three lines, sent as a reply in the same thread after 7 days with no answer. Its subject should be `Re:` plus the first email's subject. Save as `followup-template.md`.
+
+## Step 4: Tracker and data folder
+
+- If `tracker.csv` does not exist, copy `examples/tracker.csv` (header row only) into the folder. Never overwrite an existing tracker.
+- Create an empty `data/` folder if it is missing.
+
+## Step 5: Wrap up
+
+Tell the user, in a few lines:
+
+- Setup is done and which files were saved.
+- They can edit any file by hand; every skill reads them fresh.
+- Next step: say **"run Scout"** to find hospitals in their cities.
+- Drafting emails in Gmail, sending at 7:48 AM and the daily run come in a later version of this plugin. Nothing is ever emailed without them approving it.
+
+End with: "This is a job search helper, not legal advice. Confirm your own visa case with an immigration attorney or your school's international student office."
+
+## Rules
+
+- Never send an email, and never create Gmail drafts in this skill.
+- Never put the user's personal details anywhere but their own folder.
+- Do not invent answers to questions the user skipped; leave the value blank.

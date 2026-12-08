@@ -1,0 +1,18 @@
+{
+  "Minneapolis": {
+    "MN": ["Minneapolis", "Saint Paul", "St. Paul", "St Paul", "Edina", "Bloomington", "Robbinsdale", "Burnsville", "Coon Rapids", "Fridley", "Maplewood", "Woodbury", "Plymouth", "Maple Grove", "Golden Valley", "Saint Louis Park", "St. Louis Park", "St Louis Park", "Minnetonka", "Eden Prairie", "Waconia", "Shakopee", "Chaska", "Wyoming", "Stillwater", "Hastings", "Richfield", "Roseville", "Eagan", "Apple Valley", "Lakeville", "Blaine", "Anoka", "Hopkins", "Brooklyn Park", "Brooklyn Center", "New Hope", "Inver Grove Heights", "West Saint Paul", "Saint Louis Park"]
+  },
+  "Chicago": {
+    "IL": ["Chicago", "Evanston", "Oak Lawn", "Maywood", "Park Ridge", "Skokie", "Glenview", "Arlington Heights", "Hinsdale", "Downers Grove", "Naperville", "Oak Park", "Elk Grove Village", "Hoffman Estates", "Winfield", "Libertyville", "Lake Forest", "Highland Park", "Joliet", "Aurora", "Elgin", "Harvey", "Evergreen Park", "Blue Island", "Melrose Park", "Hines", "Barrington", "Palos Heights", "Olympia Fields", "Berwyn", "Hazel Crest", "Des Plaines", "Waukegan", "Schaumburg", "Gurnee", "Lombard", "Wheaton", "Bolingbrook", "New Lenox", "Tinley Park", "Orland Park", "Northbrook", "Glen Ellyn", "Geneva", "Lake Bluff", "Mchenry", "Crystal Lake", "Woodstock", "Kankakee"],
+    "IN": ["Munster", "Hammond", "Gary", "Merrillville", "Crown Point", "Dyer", "East Chicago", "Valparaiso"]
+  },
+  "Indianapolis": {
+    "IN": ["Indianapolis", "Carmel", "Fishers", "Noblesville", "Avon", "Plainfield", "Mooresville", "Greenwood", "Zionsville", "Brownsburg", "Franklin", "Anderson", "Lawrence", "Westfield", "Beech Grove", "Danville", "Greenfield", "Shelbyville", "Martinsville", "Speedway"]
+  },
+  "Boston": {
+    "MA": ["Boston", "Cambridge", "Brookline", "Newton", "Chestnut Hill", "Burlington", "Somerville", "Quincy", "Waltham", "Lexington", "Medford", "Malden", "Melrose", "Winchester", "Brighton", "Jamaica Plain", "Roxbury", "Dorchester", "Charlestown", "Chelsea", "Everett", "Salem", "Beverly", "Lynn", "Framingham", "Natick", "Needham", "Norwood", "Weymouth", "South Weymouth", "Plymouth", "Brockton", "Milton", "Concord", "Wellesley", "Lowell", "Lawrence", "Methuen", "Woburn", "Peabody", "Danvers", "Stoneham", "Dedham", "Westwood", "Braintree", "Hyde Park", "West Roxbury", "Mattapan", "Allston", "Watertown", "Arlington", "Belmont", "Lincoln", "Bedford", "Billerica", "Marlborough"]
+  },
+  "Denver": {
+    "CO": ["Denver", "Aurora", "Lakewood", "Englewood", "Littleton", "Lone Tree", "Parker", "Wheat Ridge", "Arvada", "Westminster", "Thornton", "Broomfield", "Lafayette", "Louisville", "Boulder", "Castle Rock", "Highlands Ranch", "Centennial", "Golden", "Northglenn", "Brighton", "Greenwood Village", "Commerce City", "Longmont"]
+  }
+}

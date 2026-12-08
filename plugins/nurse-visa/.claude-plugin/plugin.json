@@ -1,0 +1,12 @@
+{
+  "name": "nurse-visa",
+  "displayName": "Nurse Visa Scout",
+  "version": "0.1.0",
+  "description": "Find US hospitals likely to sponsor a new-grad international RN on OPT, with openings, contacts and apply links saved to a tracker in your own folder.",
+  "author": {
+    "name": "Zack Kouba"
+  },
+  "repository": "https://github.com/zackkouba/nurse-visa-scout",
+  "license": "MIT",
+  "keywords": ["nursing", "visa", "h-1b", "green card", "job search", "opt"]
+}

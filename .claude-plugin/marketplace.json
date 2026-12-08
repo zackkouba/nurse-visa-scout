@@ -1,0 +1,17 @@
+{
+  "name": "nurse-visa-scout",
+  "owner": {
+    "name": "Zack Kouba"
+  },
+  "metadata": {
+    "description": "Skills that help new-grad international nurses on OPT find US hospitals likely to sponsor a visa."
+  },
+  "plugins": [
+    {
+      "name": "nurse-visa",
+      "source": "./plugins/nurse-visa",
+      "description": "Find hospitals likely to sponsor a new-grad international RN, and keep your outreach in one tracker.",
+      "version": "0.1.0"
+    }
+  ]
+}
