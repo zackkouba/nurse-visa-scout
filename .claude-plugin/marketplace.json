@@ -11,7 +11,7 @@
       "name": "nurse-visa",
       "source": "./plugins/nurse-visa",
       "description": "Find hospitals likely to sponsor a new-grad international RN, and keep your outreach in one tracker.",
-      "version": "0.2.0"
+      "version": "0.3.0"
     }
   ]
 }

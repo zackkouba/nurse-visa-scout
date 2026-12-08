@@ -120,6 +120,10 @@ Keep it short and skimmable:
 6. The next step: open `tracker.csv` in Excel or Numbers to see everything, and say "draft my emails" (the Outreach skill) to turn the hospitals with a contact into Gmail drafts.
 7. End with: "This is a job search helper, not legal advice. Confirm your own visa case with an immigration attorney or your school's international student office."
 
+## Practice mode
+
+When `profile.md` says `test_mode: yes`, the user is practicing in a separate folder. Scout never emails anyone, so it runs as normal, but keep practice runs small: one city and 3 hospitals unless the user asks for more. Results go into the practice tracker only.
+
 ## Rules
 
 - Never send an email and never create Gmail drafts.

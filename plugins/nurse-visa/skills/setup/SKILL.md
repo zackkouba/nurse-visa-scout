@@ -1,6 +1,6 @@
 ---
 name: setup
-description: One-time setup for the Nurse Visa Scout job search. Use when the user says "set me up", "set up nurse visa scout", "update my profile", "change my email template" or "change my target cities", or when another Nurse Visa skill finds no profile.md in the user's folder. Interviews the user and writes profile.md, template.md, followup-template.md and tracker.csv into their "Nurse Job Search" folder.
+description: One-time setup for the Nurse Visa Scout job search, or a practice setup that only ever emails the user. Use when the user says "set me up", "set me up for practice", "practice mode", "set up nurse visa scout", "update my profile", "change my email template" or "change my target cities", or when another Nurse Visa skill finds no profile.md in the user's folder. Interviews the user and writes profile.md, template.md, followup-template.md and tracker.csv into their "Nurse Job Search" folder.
 ---
 
 # Setup
@@ -18,6 +18,16 @@ The files Setup writes, all in the user's job search folder:
 | `data/` | Downloaded public data that Scout caches |
 
 Starting points ship with this plugin in its `examples/` folder (two levels up from this file): `profile-example.md`, `template-example.md`, `followup-template-example.md` and `tracker.csv`. Read them from there; do not retype them from memory.
+
+## Practice setup ("set me up for practice")
+
+A practice folder lets the user try every skill end to end without any email reaching a hospital. Use it whenever they ask to test or practice.
+
+1. Ask them to create and connect a separate folder named **"Nurse Job Search Practice"**. Never turn on practice mode in their real folder: it would mark real hospitals as drafted.
+2. Ask only for their name and the email address to receive practice emails (usually their own Gmail). Copy `examples/profile-example.md` to `profile.md`, set `my_name`, `my_email`, `test_mode: yes` and `test_recipient: <that address>`, and keep the example values for everything else.
+3. Copy `examples/template-example.md` to `template.md` and `examples/followup-template-example.md` to `followup-template.md` as they are (they can edit them later).
+4. Copy `examples/practice/tracker.csv` to `tracker.csv`. It holds three made-up hospitals with `example.com`-style addresses, so Outreach can be tried without running Scout first.
+5. Create `data/`, then tell them what to try in order: "draft my emails", "review my drafts", "send my approved emails now". Every draft goes only to their own address with `[TEST]` in the subject.
 
 ## Step 0: Find the folder
 
@@ -66,11 +76,14 @@ Tell the user, in a few lines:
 - They can edit any file by hand; every skill reads them fresh.
 - Next step: say **"run Scout"** to find hospitals in their cities.
 - After Scout, say **"draft my emails"** to turn hospitals with a contact into Gmail drafts written from their template. That needs the Gmail connector: if it is not connected yet, point them to Customize > Connectors in the Claude app.
-- Approving and sending at 7:48 AM, follow-ups and the daily run come in a later version of this plugin. Nothing is ever emailed without them approving it.
+- Then "review my drafts" to approve them and "send my approved emails now" to send. Suggest "send me a test email" first, which sends one filled-in email only to their own address.
+- Sending automatically at 7:48 AM, follow-ups and the daily run come in a later version of this plugin. Nothing is ever emailed without them approving it.
 
 End with: "This is a job search helper, not legal advice. Confirm your own visa case with an immigration attorney or your school's international student office."
 
 ## Rules
+
+- Practice mode (`test_mode: yes`) only ever goes in a separate practice folder, never in the real one.
 
 - Never send an email, and never create Gmail drafts in this skill.
 - Never put the user's personal details anywhere but their own folder.

@@ -69,7 +69,7 @@ Keep the label IDs from the response; Gmail's label tools take IDs, not names.
 For each entry in `data/outreach_drafts.json`:
 
 1. `create_draft` with `to: [<to>]`, `subject`, `body` (plain text, exactly as rendered; no Markdown) and `includeSignature: false` (the template has its own signature).
-2. Apply the `nurse-visa/queued` label with `label_thread`, using the `threadId` from the draft. If labeling fails, keep going: the tracker still records the draft. Mention it once in the report.
+2. Apply the `nurse-visa/queued` label with `label_message`, using the draft's `messageId` (call `get_draft` if the response did not include it). Label the message, not the thread, because a follow-up draft shares its thread with an email already sent. If labeling fails, keep going: the tracker still records the draft. Mention it once in the report.
 3. Note the draft `id`, `threadId` and `viewUrl`.
 
 Then write `data/outreach_drafted.csv` with the columns `hospital,city,state,draft_id,thread_id`, one row per draft created, and record them:
@@ -88,7 +88,11 @@ Keep it short:
 
 1. One line: how many drafts were created, and how many hospitals were skipped and why (group the reasons).
 2. A table: hospital, recipient, subject, the personal line, and a link to the draft (`viewUrl`).
-3. The next step: review the drafts in Gmail under the `nurse-visa/queued` label and edit anything there. Approving and sending come in a later version of this plugin; until then the user can send a draft from Gmail themselves.
+3. The next step: say "review my drafts" (the Send skill) to approve and send them, or look them over in Gmail under the `nurse-visa/queued` label first.
+
+## Practice mode
+
+When `profile.md` says `test_mode: yes`, the user is practicing in a separate folder. The `render` step then addresses every draft to `test_recipient` (or `my_email`), adds `[TEST]` to the subject and a first line naming the hospital contact it would have gone to. Its summary shows `practice_mode: true` and `all_drafts_go_to`. Before creating any draft, check that every `to` in `data/outreach_drafts.json` equals that address; if any does not, stop and tell the user. Never change a practice draft's recipient back to a hospital.
 
 ## Rules
 
