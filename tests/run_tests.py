@@ -21,6 +21,7 @@ H1B = os.path.join(PLUGIN, "skills", "scout", "scripts", "h1b_rn_sponsors.py")
 UPSERT = os.path.join(PLUGIN, "skills", "scout", "scripts", "tracker_upsert.py")
 OUTREACH = os.path.join(PLUGIN, "skills", "outreach", "scripts", "outreach.py")
 SYNC = os.path.join(PLUGIN, "skills", "send", "scripts", "sync_tracker.py")
+SCHEDULED = os.path.join(PLUGIN, "skills", "send", "scripts", "scheduled_prompt.py")
 TODAY = "2026-12-08"
 
 
@@ -291,6 +292,32 @@ class SyncTracker(Base):
         self.assertEqual((rows["B"]["status"], rows["B"]["first_sent"]), ("sent", "2026-12-09"))
         self.assertEqual(rows["C"]["status"], "skip")
         self.assertIn("deleted", rows["C"]["notes"])
+
+
+class ScheduledPrompt(Base):
+    def test_real_mode_bakes_in_settings(self):
+        self.profile(my_email="nurse@example.com", daily_email_cap="12")
+        task = out_json(run(SCHEDULED, "--json", cwd=self.dir))
+        self.assertFalse(task["practice_mode"])
+        self.assertEqual((task["frequency"], task["time"]), ("On weekdays", "7:48 AM"))
+        text = task["instructions"]
+        self.assertIn("addressed to nurse@example.com", text)  # never sends to the user's own address
+        self.assertIn("send at most 12", text)
+        self.assertIn('label:nurse-visa-approved', text)
+        self.assertNotIn("{", text)
+
+    def test_practice_mode_only_sends_to_practice_address(self):
+        self.profile(my_email="nurse@example.com", test_mode="yes", test_recipient="practice@example.com")
+        task = out_json(run(SCHEDULED, "--json", cwd=self.dir))
+        self.assertTrue(task["practice_mode"])
+        self.assertIn("PRACTICE", task["name"])
+        self.assertIn("exactly practice@example.com", task["instructions"])
+        self.assertIn("Hold back every other draft", task["instructions"])
+
+    def test_missing_email_fails(self):
+        self.profile(my_email="")
+        p = run(SCHEDULED, cwd=self.dir, ok=False)
+        self.assertNotEqual(p.returncode, 0)
 
 
 if __name__ == "__main__":
