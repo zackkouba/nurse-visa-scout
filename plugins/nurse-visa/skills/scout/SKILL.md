@@ -101,7 +101,7 @@ Never edit `tracker.csv` by hand in this skill. The script `scripts/tracker_upse
    ```
 
    It backs up the tracker to `tracker.backup.csv`, merges duplicates already in it, updates matching rows in place, adds new hospitals, and prints a JSON summary: `added`, `updated`, `merged_duplicates`, `possible_duplicates`, `skipped`.
-3. It never changes the outreach columns (`first_drafted`, `first_sent`, `followup_drafted`, `followup_sent`, `replied`), `notes`, or a `status` past `ready`, and it leaves rows the user marked `skip` alone. New rows get `status` `ready` when they have a contact email, otherwise `new`.
+3. It never changes the outreach columns (`first_drafted`, `first_sent`, `followup_drafted`, `followup_sent`, `replied`, `draft_id`, `thread_id`), `notes`, or a `status` past `ready`, and it leaves rows the user marked `skip` alone. New rows get `status` `ready` when they have a contact email, otherwise `new`.
 4. If `possible_duplicates` is not empty, list those pairs in the report and ask the user whether each pair is the same hospital. Then record each answer so it is never asked again:
    - Same: `--merge "<name to drop>" --into "<name to keep>"` (keep the more official name).
    - Different: `--not-duplicate "<name A>" "<name B>"`.
@@ -117,7 +117,7 @@ Keep it short and skimmable:
 3. One line on the green card line for their `country_of_birth`: look up the current EB-3 final action date for that country in the latest Visa Bulletin (travel.state.gov) and say roughly how far behind it is. Do not give advice beyond that.
 4. A table per city, ranked High first then by H-1B filings: hospital, score, the one-line evidence, best open role with link, contact (or "none found").
 5. Anything that failed (a careers site that would not load, the script not running) in one line each.
-6. The next step: open `tracker.csv` in Excel or Numbers to see everything. Drafting emails comes in a later version.
+6. The next step: open `tracker.csv` in Excel or Numbers to see everything, and say "draft my emails" (the Outreach skill) to turn the hospitals with a contact into Gmail drafts.
 7. End with: "This is a job search helper, not legal advice. Confirm your own visa case with an immigration attorney or your school's international student office."
 
 ## Rules
