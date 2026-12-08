@@ -13,7 +13,7 @@ It runs in **Cowork in the Claude desktop app** and needs a paid Claude plan (Pr
 | Setup | A short interview that saves your profile and your own email templates in your folder | No |
 | Scout | Finds hospitals in your cities (or nationwide), scores how likely they are to sponsor, and lists openings, contacts and apply links in `tracker.csv` | No, research only |
 | Outreach | Writes one email per hospital from your template, with one personal line each, and saves them as Gmail drafts labeled `nurse-visa/queued` | No, drafts only |
-| Send | Shows your drafts in one list to approve or edit, then sends only the approved ones, 30 seconds apart: right away after you confirm, or at 7:48 AM on weekdays from a scheduled task | Yes, only drafts you approved |
+| Send | Shows your drafts in one list to approve or edit, then sends only the approved ones, 30 seconds apart, after you confirm. Optionally, a scheduled task can send them at 7:48 AM on weekdays instead | Yes, only drafts you approved |
 
 Outreach and Send need Claude's Gmail connector (Customize > Connectors in the Claude app). Outreach caps drafts at 15 a day by default and never emails the same recruiter twice.
 
@@ -42,7 +42,10 @@ You don't need exact wording; these are just examples that work.
 - "send my approved emails now": sends only what you approved, after one last confirmation
 - "send me a test email": one filled-in email to your own address, so you see exactly what recruiters get
 - "sync my tracker": updates the tracker with anything you sent or deleted yourself in Gmail
+
+**Optional: scheduling.** Everything above works by asking. If you'd rather not remember to send:
 - "set up my morning send": creates a Cowork scheduled task that sends your approved drafts at 7:48 AM on weekdays, even with your laptop closed
+- "turn off my morning send": pause or delete it under Scheduled in Cowork
 
 ## Install (about 5 minutes)
 

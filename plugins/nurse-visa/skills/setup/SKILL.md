@@ -78,7 +78,7 @@ Tell the user, in a few lines:
 - Next step: say **"run Scout"** to find hospitals in their cities.
 - After Scout, say **"draft my emails"** to turn hospitals with a contact into Gmail drafts written from their template. That needs the Gmail connector: if it is not connected yet, point them to Customize > Connectors in the Claude app.
 - Then "review my drafts" to approve them and "send my approved emails now" to send. Suggest "send me a test email" first, which sends one filled-in email only to their own address.
-- Say "set up my morning send" to have approved drafts go out at 7:48 AM on weekdays, even with their laptop closed.
+- Optional, only if they want it: "set up my morning send" makes approved drafts go out automatically at 7:48 AM on weekdays. Mention it once in a line; do not set it up or push it during Setup. Sending by hand ("send my approved emails now") is the default.
 - Follow-ups and the daily run come in a later version of this plugin. Nothing is ever emailed without them approving it.
 
 End with: "This is a job search helper, not legal advice. Confirm your own visa case with an immigration attorney or your school's international student office."

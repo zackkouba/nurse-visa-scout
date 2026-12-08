@@ -41,7 +41,7 @@ Skip rows with no `thread_id`; mention how many in one line.
 4. Ask which to approve: all, some ("all except 3 and 7"), or none. The user can ask for edits first: apply them with `update_draft` (send the full plain-text `body`; leave `to` and `subject` unless asked), then show the changed text.
 5. For each approved draft: `label_message` with the draft's `messageId` and the approved label ID, then `unlabel_message` to remove the queued label. Get `messageId` from `get_draft` if the list did not include it.
 6. Record the approvals: write `approved` events (by `thread_id`) to `data/gmail_events.csv` and run `sync_tracker.py apply`.
-7. Ask whether to send them now. Otherwise they stay approved and go out at the next weekday morning send, if the user has set it up (see Morning send below).
+7. Ask whether to send them now. If not, they stay approved until the user says "send my approved emails now", or until the next weekday morning send if they have chosen to set one up. Do not suggest the morning send unless the user asks about scheduling.
 
 Drafts the user does not approve stay queued. Never approve on the user's behalf.
 
@@ -61,9 +61,9 @@ Drafts the user does not approve stay queued. Never approve on the user's behalf
 6. Write a `sent` event for each sent email (`thread_id`, today's date) to `data/gmail_events.csv` and run `sync_tracker.py apply`.
 7. Report: how many were sent, to whom, and anything held back with the reason.
 
-## Morning send ("set up my morning send")
+## Morning send, optional ("set up my morning send")
 
-A Cowork scheduled task sends approved drafts at 7:48 AM on weekdays. It uses only Gmail, not the user's folder, so it runs in the cloud even when their computer is asleep. Because it cannot read `profile.md`, its instructions carry the user's settings.
+Only when the user asks for it. Sending by hand is the default, and everything else works without a schedule. A Cowork scheduled task sends approved drafts at 7:48 AM on weekdays. It uses only Gmail, not the user's folder, so it runs in the cloud even when their computer is asleep. Because it cannot read `profile.md`, its instructions carry the user's settings.
 
 1. Run `python3 "<this skill's folder>/scripts/scheduled_prompt.py"` from the user's folder. It prints the task name, schedule and full instructions, built from `profile.md` (their own address, `daily_email_cap`, `send_time`, and practice mode). Do not write these instructions yourself; use the script's text as is.
 2. Show the user the name, schedule and instructions. If you have a tool that creates scheduled tasks, offer to create it with exactly those details and create it only on their yes. Otherwise walk them through it:
@@ -74,6 +74,7 @@ A Cowork scheduled task sends approved drafts at 7:48 AM on weekdays. It uses on
    5. Approval mode: **Manual**. Save.
 3. Permission to send: the first time the task sends, Cowork asks whether Gmail may send. Tell the user to choose **Allow for all scheduled runs**, or the task will wait or finish without sending (their drafts just stay approved). The easy way: approve a draft in the evening, open the task, click **Run now**, and allow it then. In practice mode that is a safe practice draft.
 4. If they later change `my_email`, `daily_email_cap` or practice mode, rerun the script and update the task's instructions.
+5. To stop it ("turn off my morning send"), they pause or delete the task under **Scheduled** in Cowork. Approved drafts then wait for "send my approved emails now".
 
 What the task does each weekday: sends drafts labeled `nurse-visa/approved` (at most the daily cap, oldest first, about 30 seconds apart), relabels them `nurse-visa/sent`, and holds back anything with cc or bcc, addressed to the user's own address, or marked `[TEST]`. In practice mode it sends only `[TEST]` drafts to the practice address. The tracker catches up at the next sync.
 
