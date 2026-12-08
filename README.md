@@ -6,14 +6,17 @@ It runs in **Cowork in the Claude desktop app** and needs a paid Claude plan (Pr
 
 > This is a job search helper, not legal advice. Confirm your own visa case with an immigration attorney or your school's international student office.
 
-## What's in this version (0.1)
+## What's in this version (0.2)
 
 | Skill | Say this | What it does |
 | --- | --- | --- |
 | Setup | "set me up" | A short interview that saves your profile and your own email templates in your folder |
 | Scout | "run Scout" | Finds hospitals in your cities (or nationwide), scores how likely they are to sponsor, and lists openings, contacts and apply links in `tracker.csv` |
+| Outreach | "draft my emails" | Writes one email per hospital from your template, with one personal line each, and saves them as Gmail drafts labeled `nurse-visa/queued`. It never sends |
 
-Coming later: drafting emails in Gmail from your template, sending the ones you approve at 7:48 AM on weekdays, 7-day follow-ups, and a daily run that finds what's new. Nothing will ever be emailed without you approving it first.
+Outreach needs Claude's Gmail connector (Customize > Connectors in the Claude app). It caps drafts at 15 a day by default and never emails the same recruiter twice.
+
+Coming later: approving drafts and sending them at 7:48 AM on weekdays, 7-day follow-ups, and a daily run that finds what's new. Nothing will ever be emailed without you approving it first.
 
 ## Install (about 5 minutes)
 
@@ -68,6 +71,8 @@ plugins/nurse-visa/
   skills/scout/scripts/h1b_rn_sponsors.py   H-1B filings for RNs by employer and metro
   skills/scout/scripts/metros.json          default cities and their suburbs
   skills/scout/scripts/tracker_upsert.py    saves Scout results without duplicate hospitals
+  skills/outreach/SKILL.md
+  skills/outreach/scripts/outreach.py       fills your template per hospital and records drafts
   examples/                                  profile, templates and tracker header
 ```
 

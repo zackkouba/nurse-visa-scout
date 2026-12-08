@@ -44,14 +44,15 @@ COLUMNS = [
     "cap_exempt_likely", "intl_program", "careers_url", "open_roles", "top_role_title",
     "top_role_link", "top_role_posted", "contact_name", "contact_email", "contact_source",
     "email_verified", "date_found", "last_checked", "status", "first_drafted", "first_sent",
-    "followup_drafted", "followup_sent", "replied", "notes",
+    "followup_drafted", "followup_sent", "replied", "draft_id", "thread_id", "notes",
 ]
 RESEARCH = [
     "system", "score", "score_evidence", "h1b_rn_filings", "cap_exempt_likely", "intl_program",
     "careers_url", "open_roles", "top_role_title", "top_role_link", "top_role_posted",
     "contact_name", "contact_email", "contact_source", "email_verified",
 ]
-OUTREACH = ["first_drafted", "first_sent", "followup_drafted", "followup_sent", "replied"]
+OUTREACH = ["first_drafted", "first_sent", "followup_drafted", "followup_sent", "replied",
+            "draft_id", "thread_id"]
 EARLY_STATUS = {"", "new", "ready"}
 
 SAME = 0.90      # at or above: the same hospital
