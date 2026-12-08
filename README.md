@@ -6,18 +6,18 @@ It runs in **Cowork in the Claude desktop app** and needs a paid Claude plan (Pr
 
 > This is a job search helper, not legal advice. Confirm your own visa case with an immigration attorney or your school's international student office.
 
-## What's in this version (0.3)
+## What's in this version (0.4)
 
 | Skill | What it does | Can it email anyone? |
 | --- | --- | --- |
 | Setup | A short interview that saves your profile and your own email templates in your folder | No |
 | Scout | Finds hospitals in your cities (or nationwide), scores how likely they are to sponsor, and lists openings, contacts and apply links in `tracker.csv` | No, research only |
 | Outreach | Writes one email per hospital from your template, with one personal line each, and saves them as Gmail drafts labeled `nurse-visa/queued` | No, drafts only |
-| Send | Shows your drafts in one list to approve or edit, then sends only the approved ones, 30 seconds apart, after you confirm | Yes, only drafts you approved |
+| Send | Shows your drafts in one list to approve or edit, then sends only the approved ones, 30 seconds apart: right away after you confirm, or at 7:48 AM on weekdays from a scheduled task | Yes, only drafts you approved |
 
 Outreach and Send need Claude's Gmail connector (Customize > Connectors in the Claude app). Outreach caps drafts at 15 a day by default and never emails the same recruiter twice.
 
-Coming later: sending approved drafts automatically at 7:48 AM on weekdays, 7-day follow-ups, and a daily run that finds what's new. Nothing will ever be emailed without you approving it first.
+Coming later: 7-day follow-ups, and a daily run that finds what's new. Nothing will ever be emailed without you approving it first.
 
 ## What you can say
 
@@ -42,6 +42,7 @@ You don't need exact wording; these are just examples that work.
 - "send my approved emails now": sends only what you approved, after one last confirmation
 - "send me a test email": one filled-in email to your own address, so you see exactly what recruiters get
 - "sync my tracker": updates the tracker with anything you sent or deleted yourself in Gmail
+- "set up my morning send": creates a Cowork scheduled task that sends your approved drafts at 7:48 AM on weekdays, even with your laptop closed
 
 ## Install (about 5 minutes)
 
@@ -85,6 +86,7 @@ Nothing here can reach a real hospital or recruiter.
 3. Say **"draft my emails"**. Every draft is addressed to you, has `[TEST]` in the subject, and starts with a line naming who it would have gone to.
 4. Say **"review my drafts"**, approve them, then **"send my approved emails now"**. They arrive in your own inbox.
 5. Optional: **"run Scout for Denver"** in the practice folder to see real research land in the practice tracker. Those hospitals' drafts still only go to you.
+6. Optional: **"set up my morning send"** in the practice folder. It creates a separate "Nurse Visa PRACTICE send" task that only sends `[TEST]` drafts to your own address. Approve a practice draft in the evening and check it arrives at 7:48 the next weekday morning. Delete the practice task when you're done.
 
 In practice mode Outreach puts only your address on drafts, and Send refuses to send anything addressed to someone else, even if it was approved.
 
@@ -128,6 +130,7 @@ plugins/nurse-visa/
   skills/outreach/scripts/outreach.py       fills your template per hospital and records drafts
   skills/send/SKILL.md
   skills/send/scripts/sync_tracker.py       copies approved, sent and deleted emails from Gmail into the tracker
+  skills/send/scripts/scheduled_prompt.py   writes the 7:48 AM scheduled task's instructions from your profile
   examples/                                  profile, templates and tracker header
   examples/practice/tracker.csv              three fake hospitals for practice mode
 tests/run_tests.py                         offline tests for the scripts

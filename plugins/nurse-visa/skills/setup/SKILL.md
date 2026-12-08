@@ -28,6 +28,7 @@ A practice folder lets the user try every skill end to end without any email rea
 3. Copy `examples/template-example.md` to `template.md` and `examples/followup-template-example.md` to `followup-template.md` as they are (they can edit them later).
 4. Copy `examples/practice/tracker.csv` to `tracker.csv`. It holds three made-up hospitals with `example.com`-style addresses, so Outreach can be tried without running Scout first.
 5. Create `data/`, then tell them what to try in order: "draft my emails", "review my drafts", "send my approved emails now". Every draft goes only to their own address with `[TEST]` in the subject.
+6. To test the morning send, say "set up my morning send" in the practice folder. It creates a separate "Nurse Visa PRACTICE send" task that only ever sends `[TEST]` drafts to their own address. Leave it on for a few weekdays to check the emails arrive at 7:48, then delete it.
 
 ## Step 0: Find the folder
 
@@ -77,7 +78,8 @@ Tell the user, in a few lines:
 - Next step: say **"run Scout"** to find hospitals in their cities.
 - After Scout, say **"draft my emails"** to turn hospitals with a contact into Gmail drafts written from their template. That needs the Gmail connector: if it is not connected yet, point them to Customize > Connectors in the Claude app.
 - Then "review my drafts" to approve them and "send my approved emails now" to send. Suggest "send me a test email" first, which sends one filled-in email only to their own address.
-- Sending automatically at 7:48 AM, follow-ups and the daily run come in a later version of this plugin. Nothing is ever emailed without them approving it.
+- Say "set up my morning send" to have approved drafts go out at 7:48 AM on weekdays, even with their laptop closed.
+- Follow-ups and the daily run come in a later version of this plugin. Nothing is ever emailed without them approving it.
 
 End with: "This is a job search helper, not legal advice. Confirm your own visa case with an immigration attorney or your school's international student office."
 
